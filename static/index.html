@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עוזר AI לתחזוקה</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:600px;margin:24px auto;padding:0 16px;background:#fafafa}
+#log{height:60vh;overflow-y:auto;background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{padding:8px 12px;border-radius:12px;max-width:80%;white-space:pre-wrap}
+.user{background:#2563eb;color:#fff;align-self:flex-start}
+.assistant{background:#eee;align-self:flex-end}
+form{display:flex;gap:8px;margin-top:8px}
+input{flex:1;padding:10px}
+</style>
+</head>
+<body>
+<h1>עוזר AI לתחזוקה</h1>
+<div id="log"></div>
+<form id="form">
+  <input id="input" placeholder="תארו את התקלה..." maxlength="2000" autocomplete="off">
+  <button id="send">שליחה</button>
+</form>
+<script>
+const $ = (id) => document.getElementById(id);
+const history = [];
+const add = (role, text) => {
+  const el = document.createElement("div");
+  el.className = `msg ${role}`;
+  el.dir = "auto";
+  el.textContent = text;
+  $("log").append(el);
+  $("log").scrollTop = $("log").scrollHeight;
+  return el;
+};
+$("form").onsubmit = async (event) => {
+  event.preventDefault();
+  const message = $("input").value.trim();
+  if (!message || $("send").disabled) return;
+  $("input").value = "";
+  add("user", message);
+  const bubble = add("assistant", "...");
+  $("send").disabled = true;
+  try {
+    const res = await fetch("/api/ai/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, history }),
+    });
+    if (!res.ok) throw new Error();
+    const { reply } = await res.json();
+    bubble.textContent = reply;
+    history.push({ role: "user", content: message }, { role: "assistant", content: reply });
+  } catch {
+    bubble.textContent = "משהו השתבש, נסו שוב";
+  }
+  $("send").disabled = false;
+};
+</script>
+</body>
+</html>
