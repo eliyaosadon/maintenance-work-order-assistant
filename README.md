@@ -1,6 +1,8 @@
 # Maintenance Work Order Assistant - עוזר AI
 
-צ'אט בוט בפייתון (FastAPI + Gemini).
+מערכת סגורה לפתיחת תקלות במפעל: מסך פתיחה, טופס תקלה (כרגע UI בלבד) ועוזר AI (FastAPI + Gemini + Supabase).
+
+**לפני ההרצה:** להריץ פעם אחת את `supabase/schema.sql` ב-Supabase (SQL Editor), ולהוסיף `SUPABASE_SECRET_KEY` לקובץ `.env`.
 
 ```bash
 python -m venv .venv
