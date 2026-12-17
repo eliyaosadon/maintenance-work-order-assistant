@@ -124,6 +124,7 @@ const show = (data) => {
   if (data.work_order) lines.push(`${data.work_order.id}: ${data.work_order.status === "OPEN" ? "פתוחה" : "ממתינה לחלקים"}`);
   $("notice").textContent = lines.join("\n");
   $("notice").hidden = false;
+  requestAnimationFrame(() => ($("approval").hidden ? $("notice") : $("approval")).scrollIntoView({ block: "end" }));
   if (data.request_id) $("approval").hidden = data.status !== "PENDING_APPROVAL";
 };
 const reset = () => { idempotencyKey = crypto.randomUUID(); $("notice").hidden = true; $("approval").hidden = true; };
