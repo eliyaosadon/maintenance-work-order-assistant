@@ -1,0 +1,14 @@
+{
+  "equipment": [
+    { "id": "PUMP-101", "name": "Cooling water pump", "criticality": "high" },
+    { "id": "CONV-204", "name": "Packaging conveyor", "criticality": "medium" },
+    { "id": "COMP-310", "name": "Air compressor", "criticality": "high" }
+  ],
+  "history": [
+    { "id": "MH-001", "equipmentId": "PUMP-101", "symptom": "leak", "keywords": ["leak", "drip", "נזילה", "דולף", "דולפת", "מטפטף"], "cause": "Worn mechanical seal", "steps": ["Lock out and tag out the pump", "Drain the casing", "Replace the mechanical seal", "Run for 10 minutes and check for leaks"], "parts": [{ "partId": "SEAL-22", "qty": 1 }] },
+    { "id": "MH-002", "equipmentId": "PUMP-101", "symptom": "vibration", "keywords": ["vibration", "noise", "רעידות", "רועד", "רועדת", "רעש"], "cause": "Failed bearing", "steps": ["Lock out and tag out the pump", "Replace both bearings", "Check shaft alignment"], "parts": [{ "partId": "BRG-6205", "qty": 2 }] },
+    { "id": "MH-003", "equipmentId": "CONV-204", "symptom": "belt", "keywords": ["belt", "slip", "stopped", "רצועה", "מחליק", "נעצר", "קרועה"], "cause": "Stretched drive belt", "steps": ["Lock out and tag out the conveyor", "Replace the drive belt", "Adjust tension and test under load"], "parts": [{ "partId": "BELT-A42", "qty": 1 }] },
+    { "id": "MH-004", "equipmentId": "COMP-310", "symptom": "overheat", "keywords": ["overheat", "hot", "temperature", "חם", "התחממות", "טמפרטורה"], "cause": "Clogged air filter", "steps": ["Lock out and tag out the compressor", "Replace the air filter", "Clean the cooler fins", "Monitor temperature for 30 minutes"], "parts": [{ "partId": "FLT-90", "qty": 1 }] }
+  ],
+  "inventory": { "SEAL-22": 3, "BRG-6205": 4, "BELT-A42": 0, "FLT-90": 5 }
+}

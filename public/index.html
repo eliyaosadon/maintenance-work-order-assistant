@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עוזר פקודות עבודה</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px}
+textarea,input{width:100%;box-sizing:border-box;padding:8px;margin:4px 0}
+button{padding:8px 16px;margin:4px 0}
+pre{background:#f2f2f2;padding:12px;white-space:pre-wrap;direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<h1>עוזר פקודות עבודה</h1>
+<h2>דיווח תקלה</h2>
+<textarea id="desc" rows="3">PUMP-101 יש נזילה ליד הציר</textarea>
+<button id="send">שליחה</button>
+<div id="approval" hidden>
+  <input id="approver" placeholder="שם המאשר">
+  <button id="approve">אישור</button> <button id="reject">דחייה</button>
+</div>
+<pre id="out"></pre>
+<h2>צ'אט</h2>
+<pre id="chat"></pre>
+<input id="msg" placeholder="למשל: כמה אטמים יש במלאי?">
+<button id="ask">שאל</button>
+<script>
+const $ = (id) => document.getElementById(id);
+const post = async (url, body) => {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return res.json();
+};
+let requestId;
+const history = [];
+$("send").onclick = async () => {
+  const data = await post("/api/requests", { description: $("desc").value });
+  requestId = data.request?.id;
+  $("approval").hidden = data.request?.status !== "PENDING_APPROVAL";
+  $("out").textContent = JSON.stringify(data, null, 2);
+};
+const decide = async (decision) => {
+  const data = await post(`/api/requests/${requestId}/decision`, { decision, approver: $("approver").value });
+  if (!data.error) $("approval").hidden = true;
+  $("out").textContent = JSON.stringify(data, null, 2);
+};
+$("approve").onclick = () => decide("approve");
+$("reject").onclick = () => decide("reject");
+$("ask").onclick = async () => {
+  const message = $("msg").value;
+  if (!message.trim()) return;
+  $("msg").value = "";
+  const data = await post("/api/ai/chat", { message, history });
+  if (!data.error) history.push({ role: "user", content: message }, { role: "assistant", content: data.reply });
+  $("chat").textContent += `> ${message}\n${data.reply || data.message}\n\n`;
+};
+</script>
+</body>
+</html>
