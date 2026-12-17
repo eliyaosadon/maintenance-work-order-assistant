@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/claude-0/venv/bin/python
+rootdir: /home/claude/maintenance-work-order-assistant
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/test_flow.py::test_validation_of_missing_or_invalid_input PASSED   [ 10%]
+tests/test_flow.py::test_expected_knowledge_match PASSED                 [ 20%]
+tests/test_flow.py::test_happy_path PASSED                               [ 30%]
+tests/test_flow.py::test_missing_information_does_nothing PASSED         [ 40%]
+tests/test_flow.py::test_execute_blocked_without_approval PASSED         [ 50%]
+tests/test_flow.py::test_rejected_action PASSED                          [ 60%]
+tests/test_flow.py::test_tool_failure_retries_then_stops_safely PASSED   [ 70%]
+tests/test_flow.py::test_invalid_tool_output_stops_safely PASSED         [ 80%]
+tests/test_flow.py::test_replay_is_idempotent PASSED                     [ 90%]
+tests/test_flow.py::test_bonus_prompt_and_parameter_injection PASSED     [100%]
+
+============================== 10 passed in 0.08s ==============================

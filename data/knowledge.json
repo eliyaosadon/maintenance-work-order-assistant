@@ -1,0 +1,7 @@
+[
+  {"id": "KB-001", "category": "computers", "title": "מסך מחשב לא נדלק", "keywords": ["מסך", "monitor", "screen"], "steps": ["בדיקת כבל חשמל וכבל תצוגה", "בדיקה עם מסך חלופי", "החלפת המסך"], "parts": [{"sku": "MON-24", "qty": 1}]},
+  {"id": "KB-002", "category": "access", "title": "קורא טביעות אצבע לא מזהה", "keywords": ["טביעות", "טביעת", "fingerprint"], "steps": ["ניקוי החיישן", "בדיקת חיבור רשת", "החלפת הקורא ורישום מחדש"], "parts": [{"sku": "FP-READER", "qty": 1}]},
+  {"id": "KB-003", "category": "machinery", "title": "רצועת מסוע קרועה או מחליקה", "keywords": ["מסוע", "רצועה", "conveyor", "belt"], "steps": ["ניתוק ונעילת המסוע", "החלפת רצועת ההנעה", "כיוון מתיחה ובדיקה בעומס"], "parts": [{"sku": "BELT-A42", "qty": 1}]},
+  {"id": "KB-004", "category": "network", "title": "אין חיבור רשת", "keywords": ["רשת", "אינטרנט", "network"], "steps": ["בדיקת נורות המתג", "החלפת כבל הרשת", "בדיקת הגדרות"], "parts": [{"sku": "CBL-CAT6", "qty": 1}]},
+  {"id": "KB-005", "category": "electricity", "title": "תאורה לא עובדת", "keywords": ["תאורה", "מנורה", "אור", "light"], "steps": ["ניתוק המעגל", "החלפת פנל התאורה", "בדיקת תקינות"], "parts": [{"sku": "LED-PANEL", "qty": 1}]}
+]
