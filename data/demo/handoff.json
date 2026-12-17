@@ -1,0 +1,102 @@
+{
+  "request_id": "ea093df8-8f15-4e9d-8b45-058be36b6ec6",
+  "machine_id": "MCH-104",
+  "status": "PENDING_APPROVAL",
+  "ready_for_plan": true,
+  "plan": null,
+  "requires_approval": true,
+  "approval": {
+    "approved": false,
+    "decided_by": null,
+    "decided_at": null,
+    "reason": null
+  },
+  "execution_result": null,
+  "verification": null,
+  "context": {
+    "description": "המכונה רועדת ויש רעש חריג",
+    "intent": "REPORT_FAULT",
+    "fault_code": "VIBRATION",
+    "fault_code_source": "inferred",
+    "symptoms": [
+      "רועד",
+      "רעש"
+    ],
+    "missing_fields": [],
+    "assumptions": [
+      "The fault code was inferred from the reported symptoms."
+    ],
+    "knowledge_matches": [
+      {
+        "id": "KB-VIB-104",
+        "title": "רעידות ב-MCH-104",
+        "summary": "יש לבדוק גם את יישור הציר",
+        "source": "data/knowledge.json#KB-VIB-104"
+      },
+      {
+        "id": "KB-VIB",
+        "title": "רעידות",
+        "summary": "לרוב מיסב שחוק",
+        "source": "data/knowledge.json#KB-VIB"
+      },
+      {
+        "id": "KB-MCH104",
+        "title": "מכונה MCH-104",
+        "summary": "מכונה בקו ייצור 2, קריטית",
+        "source": "data/knowledge.json#KB-MCH104"
+      },
+      {
+        "id": "KB-SAFETY",
+        "title": "בטיחות",
+        "summary": "לפני כל טיפול מנתקים ונועלים את מקור האנרגיה",
+        "source": "data/knowledge.json#KB-SAFETY"
+      }
+    ]
+  },
+  "duplicate": null,
+  "error": null,
+  "audit_events": [
+    {
+      "stage": "intake",
+      "result": "VALIDATED",
+      "error": null,
+      "timestamp": "2026-12-17T09:57:58.763+00:00"
+    },
+    {
+      "stage": "intake",
+      "result": "DUPLICATE_CHECK_DEFERRED",
+      "error": null,
+      "timestamp": "2026-12-17T09:57:58.763+00:00",
+      "tool": "work_order_lookup"
+    },
+    {
+      "stage": "understand",
+      "result": "EXTRACTED",
+      "error": null,
+      "timestamp": "2026-12-17T09:57:58.763+00:00",
+      "tool": "fault_extraction",
+      "provider": "demo"
+    },
+    {
+      "stage": "understand",
+      "result": "NO_DUPLICATE",
+      "error": null,
+      "timestamp": "2026-12-17T09:57:58.763+00:00",
+      "tool": "work_order_lookup"
+    },
+    {
+      "stage": "retrieve",
+      "result": "READY_FOR_PLAN",
+      "error": null,
+      "timestamp": "2026-12-17T09:57:58.763+00:00",
+      "tool": "local_knowledge",
+      "records_searched": 9,
+      "source_ids": [
+        "KB-VIB-104",
+        "KB-VIB",
+        "KB-MCH104",
+        "KB-SAFETY"
+      ]
+    }
+  ]
+}

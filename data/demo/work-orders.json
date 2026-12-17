@@ -1,0 +1,9 @@
+[
+  {
+    "work_order_id": "WO-2001",
+    "request_id": "DEMO-OPEN-VIBRATION",
+    "machine_id": "MCH-104",
+    "fault_code": "VIBRATION",
+    "status": "OPEN"
+  }
+]

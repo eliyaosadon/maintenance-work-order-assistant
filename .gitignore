@@ -1,3 +1,7 @@
 .env
 .venv/
 __pycache__/
+data/state.json
+data/state.tmp
+data/audit.jsonl
+machine-a-state.sqlite3*

@@ -1,0 +1,184 @@
+{
+  "fault_types": {
+    "VIBRATION": {
+      "description": "רעידות או רעש חריג במכונה",
+      "demo_keywords": [
+        "רעידות",
+        "רועד",
+        "רעש",
+        "vibration"
+      ],
+      "steps": [
+        "ניתוק ונעילת המכונה",
+        "החלפת המיסבים",
+        "בדיקת יישור והרצה"
+      ],
+      "parts": [
+        {
+          "sku": "BRG-6205",
+          "qty": 2
+        }
+      ]
+    },
+    "FINGERPRINT": {
+      "description": "קורא טביעות אצבע לא מזהה",
+      "demo_keywords": [
+        "טביעות",
+        "טביעת",
+        "fingerprint"
+      ],
+      "steps": [
+        "ניקוי החיישן",
+        "בדיקת חיבור רשת",
+        "החלפת הקורא ורישום מחדש"
+      ],
+      "parts": [
+        {
+          "sku": "FP-READER",
+          "qty": 1
+        }
+      ]
+    },
+    "SCREEN": {
+      "description": "מסך לא נדלק",
+      "demo_keywords": [
+        "מסך",
+        "monitor",
+        "screen"
+      ],
+      "steps": [
+        "בדיקת כבלים",
+        "בדיקה עם מסך חלופי",
+        "החלפת המסך"
+      ],
+      "parts": [
+        {
+          "sku": "MON-24",
+          "qty": 1
+        }
+      ]
+    },
+    "BELT": {
+      "description": "רצועת מסוע קרועה או מחליקה",
+      "demo_keywords": [
+        "רצועה",
+        "מסוע",
+        "belt"
+      ],
+      "steps": [
+        "ניתוק ונעילת המסוע",
+        "החלפת רצועת ההנעה",
+        "כיוון מתיחה ובדיקה בעומס"
+      ],
+      "parts": [
+        {
+          "sku": "BELT-A42",
+          "qty": 1
+        }
+      ]
+    },
+    "NETWORK": {
+      "description": "אין חיבור רשת",
+      "demo_keywords": [
+        "אינטרנט",
+        "אין רשת",
+        "network"
+      ],
+      "steps": [
+        "בדיקת נורות המתג",
+        "החלפת כבל הרשת",
+        "בדיקת הגדרות"
+      ],
+      "parts": [
+        {
+          "sku": "CBL-CAT6",
+          "qty": 1
+        }
+      ]
+    },
+    "LIGHTING": {
+      "description": "תאורה לא עובדת",
+      "demo_keywords": [
+        "תאורה",
+        "מנורה",
+        "light"
+      ],
+      "steps": [
+        "ניתוק המעגל",
+        "החלפת פנל התאורה",
+        "בדיקת תקינות"
+      ],
+      "parts": [
+        {
+          "sku": "LED-PANEL",
+          "qty": 1
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "KB-SAFETY",
+      "machine_id": null,
+      "fault_code": null,
+      "title": "בטיחות",
+      "summary": "לפני כל טיפול מנתקים ונועלים את מקור האנרגיה"
+    },
+    {
+      "id": "KB-MCH104",
+      "machine_id": "MCH-104",
+      "fault_code": null,
+      "title": "מכונה MCH-104",
+      "summary": "מכונה בקו ייצור 2, קריטית"
+    },
+    {
+      "id": "KB-VIB",
+      "machine_id": null,
+      "fault_code": "VIBRATION",
+      "title": "רעידות",
+      "summary": "לרוב מיסב שחוק"
+    },
+    {
+      "id": "KB-VIB-104",
+      "machine_id": "MCH-104",
+      "fault_code": "VIBRATION",
+      "title": "רעידות ב-MCH-104",
+      "summary": "יש לבדוק גם את יישור הציר"
+    },
+    {
+      "id": "KB-FP",
+      "machine_id": null,
+      "fault_code": "FINGERPRINT",
+      "title": "קורא טביעות אצבע",
+      "summary": "חיישן מלוכלך או ניתוק רשת"
+    },
+    {
+      "id": "KB-SCREEN",
+      "machine_id": null,
+      "fault_code": "SCREEN",
+      "title": "מסך",
+      "summary": "כבל רופף או מסך תקול"
+    },
+    {
+      "id": "KB-BELT",
+      "machine_id": null,
+      "fault_code": "BELT",
+      "title": "רצועת מסוע",
+      "summary": "שחיקה או מתיחה לא נכונה"
+    },
+    {
+      "id": "KB-NET",
+      "machine_id": null,
+      "fault_code": "NETWORK",
+      "title": "רשת",
+      "summary": "כבל או מתג"
+    },
+    {
+      "id": "KB-LIGHT",
+      "machine_id": null,
+      "fault_code": "LIGHTING",
+      "title": "תאורה",
+      "summary": "פנל או מעגל"
+    }
+  ]
+}

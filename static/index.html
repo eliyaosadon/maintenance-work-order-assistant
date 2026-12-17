@@ -23,7 +23,7 @@ h2{margin:0 0 12px;color:var(--navy)}
 label{display:block;margin-top:12px;font-weight:600;font-size:.95rem}
 input,select,textarea{font:inherit;width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .actions{display:flex;gap:8px;margin-top:20px}
-#notice{margin:12px 0 0;padding:10px;border-radius:8px;background:#fff6dd;color:#6b4e00}
+#notice{white-space:pre-line;margin:12px 0 0;padding:10px;border-radius:8px;background:#fff6dd;color:#6b4e00}
 #bubble{position:fixed;bottom:20px;left:20px;width:60px;height:60px;border-radius:50%;font-weight:700;font-size:1.1rem;box-shadow:0 6px 20px #14325c55}
 #chat{position:fixed;bottom:92px;left:20px;width:min(360px,calc(100vw - 40px));height:min(480px,calc(100vh - 120px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #14325c33;display:flex;flex-direction:column;overflow:hidden}
 #chat[hidden]{display:none}
@@ -51,6 +51,7 @@ input,select,textarea{font:inherit;width:100%;padding:10px;margin-top:4px;border
   <h2 id="dialog-title">פתיחת תקלה חדשה</h2>
   <form id="ticket">
     <label>מספר עובד<input name="employee_number" required></label>
+    <label>מזהה ציוד / מכונה<input name="machine_id" required pattern="[Mm][Cc][Hh]-[0-9]+" placeholder="MCH-104"></label>
     <label>תחום התקלה
       <select name="category" required>
         <option value="">בחרו תחום</option>
@@ -73,12 +74,16 @@ input,select,textarea{font:inherit;width:100%;padding:10px;margin-top:4px;border
       </select>
     </label>
     <label>תיאור התקלה<textarea name="description" rows="3" required minlength="5" maxlength="1000"></textarea></label>
-    <div id="notice" role="status" hidden>הטופס תקין, אך התקלה <b>עדיין לא נשלחה</b>: החיבור לשרת טרם הוגדר.</div>
     <div class="actions">
       <button class="primary" type="submit">שליחה</button>
       <button type="button" id="cancel">ביטול</button>
     </div>
   </form>
+  <div id="notice" role="status" hidden></div>
+  <div id="approval" hidden>
+    <label>מספר עובד של המנהל המאשר<input id="approver" placeholder="DEMO-003"></label>
+    <div class="actions"><button class="primary" id="approve">אישור</button><button id="reject">דחייה</button></div>
+  </div>
 </dialog>
 
 <section id="chat" aria-label="עוזר AI" hidden>
@@ -101,10 +106,40 @@ const greet = () => {
 greet();
 setInterval(greet, 60000);
 
-// UI only: the submit handler is where the ticket backend will be connected
-$("open").onclick = () => { $("ticket").reset(); $("notice").hidden = true; $("dialog").showModal(); };
+let requestId, idempotencyKey;
+const STATUS = { PENDING_APPROVAL: "ממתינה לאישור מנהל", NEEDS_INFO: "חסר מידע", REJECTED: "נדחתה", COMPLETED: "נפתחה פקודת עבודה", FAILED: "נכשלה, לא בוצע שינוי בפקודות העבודה", BLOCKED: "נחסמה" };
+const call = async (url, body, headers = {}) => {
+  try {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) });
+    const data = await res.json();
+    return res.ok ? data : { error: data.detail || "שגיאה" };
+  } catch { return { error: "אין תקשורת עם השרת" }; }
+};
+const show = (data) => {
+  const lines = !data.request_id ? [data.error] : [`${data.request_id}: ${STATUS[data.status]}`];
+  if (data.request_id && data.error) lines.push(data.error);
+  if (data.missing) lines.push(`יש להשלים: ${data.missing.join(", ")}`);
+  if (data.plan) lines.push(data.plan.summary, ...data.plan.steps.map((s, i) => `${i + 1}. ${s}`),
+    `מלאי: ${data.plan.inventory.map((p) => `${p.sku}: ${p.available}`).join(", ")}`, `מקור: ${data.plan.sources.join(", ")}`);
+  if (data.work_order) lines.push(`${data.work_order.id}: ${data.work_order.status === "OPEN" ? "פתוחה" : "ממתינה לחלקים"}`);
+  $("notice").textContent = lines.join("\n");
+  $("notice").hidden = false;
+  if (data.request_id) $("approval").hidden = data.status !== "PENDING_APPROVAL";
+};
+const reset = () => { idempotencyKey = crypto.randomUUID(); $("notice").hidden = true; $("approval").hidden = true; };
+$("open").onclick = () => { $("ticket").reset(); reset(); $("dialog").showModal(); };
 $("cancel").onclick = () => $("dialog").close();
-$("ticket").onsubmit = (event) => { event.preventDefault(); $("notice").hidden = false; };
+$("ticket").oninput = reset;
+$("ticket").onsubmit = async (event) => {
+  event.preventDefault();
+  const data = await call("/api/requests", Object.fromEntries(new FormData($("ticket"))), { "Idempotency-Key": idempotencyKey });
+  requestId = data.request_id;
+  show(data);
+};
+for (const decision of ["approve", "reject"]) {
+  $(decision).onclick = async () => show(await call(`/api/requests/${requestId}/decision`, { decision, approver: $("approver").value.trim() }));
+}
+$("cancel").textContent = "סגירה";
 
 const history = [];
 const add = (role, text) => {
