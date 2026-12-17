@@ -9,8 +9,9 @@ from pydantic import BaseModel, Field
 
 load_dotenv()
 
-from chat_prompt import CHAT_PROMPT  # noqa: E402
+from chat_prompt import build_chat_prompt  # noqa: E402
 from gemini_service import generate_chat_reply  # noqa: E402
+from supabase_data import get_assistant_context  # noqa: E402
 
 app = FastAPI()
 
@@ -34,7 +35,7 @@ def index():
 def chat(body: ChatRequest):
     try:
         history = [m.model_dump() for m in body.history]
-        return {"reply": generate_chat_reply(body.message, history, CHAT_PROMPT)}
+        return {"reply": generate_chat_reply(body.message, history, build_chat_prompt(get_assistant_context()))}
     except Exception:
         logging.exception("chat failed")
         raise HTTPException(status_code=500, detail="Failed to generate AI reply")
