@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "machine_id", "status", "ready_for_plan", "plan", "requires_approval", "approval", "execution_result", "verification", "context", "duplicate", "error", "audit_events"],
+  "properties": {
+    "request_id": {"type": "string"},
+    "machine_id": {"type": ["string", "null"]},
+    "status": {"enum": ["PENDING_APPROVAL", "BLOCKED", "FAILED"]},
+    "ready_for_plan": {"type": "boolean"},
+    "plan": {"type": "null"},
+    "requires_approval": {"const": true},
+    "approval": {"type": "object"},
+    "execution_result": {"type": "null"},
+    "verification": {"type": "null"},
+    "context": {"type": "object", "required": ["description", "intent", "fault_code", "fault_code_source", "symptoms", "missing_fields", "assumptions", "knowledge_matches"]},
+    "duplicate": {"type": ["object", "null"]},
+    "error": {"type": ["object", "null"]},
+    "audit_events": {"type": "array", "items": {"type": "object", "required": ["stage", "result", "error", "timestamp"]}}
+  }
+}

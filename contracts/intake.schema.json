@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["machine_id", "description"],
+  "properties": {
+    "machine_id": {"type": "string", "pattern": "^MCH-[0-9]+$"},
+    "description": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "fault_code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,39}$"},
+    "request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"}
+  }
+}

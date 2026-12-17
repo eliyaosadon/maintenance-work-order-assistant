@@ -1,10 +1,33 @@
 {
-  "employees": {"DEMO-001": "employee", "DEMO-002": "technician", "DEMO-003": "manager"},
-  "inventory": {"MON-24": 12, "FP-READER": 2, "BELT-A42": 0, "CBL-CAT6": 40, "LED-PANEL": 10},
+  "employees": {
+    "DEMO-001": "employee",
+    "DEMO-002": "technician",
+    "DEMO-003": "manager"
+  },
+  "inventory": {
+    "MON-24": 12,
+    "FP-READER": 2,
+    "BELT-A42": 0,
+    "CBL-CAT6": 40,
+    "LED-PANEL": 10,
+    "BRG-6205": 8
+  },
   "history": [
-    {"id": "MH-001", "kb_id": "KB-002", "note": "חיישן מלוכלך, נוקה ותוקן"},
-    {"id": "MH-002", "kb_id": "KB-003", "note": "רצועה נשחקה והוחלפה"},
-    {"id": "MH-003", "kb_id": "KB-001", "note": "כבל תצוגה רופף"}
+    {
+      "id": "MH-001",
+      "fault_code": "FINGERPRINT",
+      "note": "חיישן מלוכלך, נוקה ותוקן"
+    },
+    {
+      "id": "MH-002",
+      "fault_code": "BELT",
+      "note": "רצועה נשחקה והוחלפה"
+    },
+    {
+      "id": "MH-003",
+      "fault_code": "VIBRATION",
+      "note": "מיסב הוחלף"
+    }
   ],
   "requests": {},
   "work_orders": {}

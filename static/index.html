@@ -51,6 +51,7 @@ input,select,textarea{font:inherit;width:100%;padding:10px;margin-top:4px;border
   <h2 id="dialog-title">פתיחת תקלה חדשה</h2>
   <form id="ticket">
     <label>מספר עובד<input name="employee_number" required></label>
+    <label>מזהה ציוד / מכונה<input name="machine_id" required pattern="[Mm][Cc][Hh]-[0-9]+" placeholder="MCH-104"></label>
     <label>תחום התקלה
       <select name="category" required>
         <option value="">בחרו תחום</option>
@@ -106,7 +107,7 @@ greet();
 setInterval(greet, 60000);
 
 let requestId, idempotencyKey;
-const STATUS = { PENDING_APPROVAL: "ממתינה לאישור מנהל", NEEDS_INFO: "חסר מידע", REJECTED: "נדחתה", COMPLETED: "נפתחה פקודת עבודה", FAILED: "נכשלה, לא בוצע שינוי בפקודות העבודה" };
+const STATUS = { PENDING_APPROVAL: "ממתינה לאישור מנהל", NEEDS_INFO: "חסר מידע", REJECTED: "נדחתה", COMPLETED: "נפתחה פקודת עבודה", FAILED: "נכשלה, לא בוצע שינוי בפקודות העבודה", BLOCKED: "נחסמה" };
 const call = async (url, body, headers = {}) => {
   try {
     const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) });
@@ -115,14 +116,15 @@ const call = async (url, body, headers = {}) => {
   } catch { return { error: "אין תקשורת עם השרת" }; }
 };
 const show = (data) => {
-  const lines = data.error ? [data.error] : [`${data.request_id}: ${STATUS[data.status]}`];
+  const lines = !data.request_id ? [data.error] : [`${data.request_id}: ${STATUS[data.status]}`];
+  if (data.request_id && data.error) lines.push(data.error);
   if (data.missing) lines.push(`יש להשלים: ${data.missing.join(", ")}`);
   if (data.plan) lines.push(data.plan.summary, ...data.plan.steps.map((s, i) => `${i + 1}. ${s}`),
     `מלאי: ${data.plan.inventory.map((p) => `${p.sku}: ${p.available}`).join(", ")}`, `מקור: ${data.plan.sources.join(", ")}`);
   if (data.work_order) lines.push(`${data.work_order.id}: ${data.work_order.status === "OPEN" ? "פתוחה" : "ממתינה לחלקים"}`);
   $("notice").textContent = lines.join("\n");
   $("notice").hidden = false;
-  if (!data.error) $("approval").hidden = data.status !== "PENDING_APPROVAL";
+  if (data.request_id) $("approval").hidden = data.status !== "PENDING_APPROVAL";
 };
 const reset = () => { idempotencyKey = crypto.randomUUID(); $("notice").hidden = true; $("approval").hidden = true; };
 $("open").onclick = () => { $("ticket").reset(); reset(); $("dialog").showModal(); };

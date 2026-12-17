@@ -16,7 +16,7 @@ tests = subprocess.run([sys.executable, "-m", "pytest", "-v", "-p", "no:cachepro
 
 tmp = Path(tempfile.mkdtemp())
 env = {**os.environ, "STATE_FILE": str(tmp / "s.json"), "AUDIT_FILE": str(tmp / "a.jsonl"),
-       "GEMINI_API_KEY": "", "PYTHONIOENCODING": "utf-8"}
+       "GEMINI_API_KEY": "", "OPENAI_API_KEY": "", "PYTHONIOENCODING": "utf-8"}
 demo = subprocess.run([sys.executable, "demo.py"], cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8")
 (DOCS / "audit-sample.jsonl").write_text((tmp / "a.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
 
@@ -31,8 +31,8 @@ results = [line.split("::")[1].split()[:2] for line in tests.stdout.splitlines()
 table{{border-collapse:collapse;width:100%}}td{{border:1px solid #ccc;padding:6px}}pre{{direction:ltr;text-align:left;background:#f3f3f3;padding:12px;white-space:pre-wrap}}svg{{max-width:100%;height:auto}}</style>
 <h1>As-Built: עוזר פקודות עבודה</h1><p>נוצר: {datetime.now():%d/%m/%Y %H:%M}</p>
 <h2>זרימה ורכיבים</h2><table>{rows([
- ("1 Intake", "flow/pipeline.py, flow/schemas.py"), ("2 Understand (LLM)", "flow/understand.py"),
- ("3 Retrieve", "flow/retrieve.py, data/knowledge.json"), ("4 Plan (LLM)", "flow/pipeline.py"),
+ ("1 Intake", "machine_a.py, intake_sources.py, flow/pipeline.py"), ("2 Understand (LLM)", "understand.py, flow/intake_a.py"),
+ ("3 Retrieve", "intake_sources.py, data/knowledge.json"), ("4 Plan (LLM)", "flow/pipeline.py"),
  ("Tools", "flow/tools.py: search_history, check_inventory, create_work_order"),
  ("5 Approve, 6 Execute, 7 Verify", "flow/approve.py"), ("State, Audit", "flow/state.py, flow/audit.py")])}</table>
 <h2>תרשים</h2><div dir="ltr">{svg}</div>
@@ -41,6 +41,7 @@ table{{border-collapse:collapse;width:100%}}td{{border:1px solid #ccc;padding:6p
 <h2>Design vs. As-Built</h2><table>{rows([
  ("LLM", "ללא מפתח או בכשל של Gemini, המערכת עוברת לכללי מילות מפתח. המקור נרשם ב-audit."),
  ("Plan", "ה-LLM מנסח סיכום ובוחר כלי קריאה. צעדים וחלקים נלקחים רק מרשומת הידע."),
+ ("Intake / Understand", "נבנו כרכיב נפרד (machine_a) וחוברו דרך מתאם. נוסף ספק Gemini לצד OpenAI."),
  ("State", "קובץ JSON מקומי. Supabase משמש רק לקריאת מלאי בצ'אט."),
  ("אישור", "רק מספר עובד של מנהל.")])}</table>
 <h2>מגבלות ידועות</h2><table>{rows([

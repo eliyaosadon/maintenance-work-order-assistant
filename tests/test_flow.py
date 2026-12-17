@@ -4,7 +4,7 @@ from flow import audit, state, tools
 from flow.approve import decide
 from flow.pipeline import FlowError, submit
 
-LEAK = {"employee_number": "DEMO-001", "description": "קורא טביעות אצבע לא מזהה", "location": "שער"}
+LEAK = {"employee_number": "DEMO-001", "machine_id": "MCH-201", "description": "קורא טביעות אצבע לא מזהה", "location": "שער"}
 OK = {"decision": "approve", "approver": "DEMO-003"}
 
 
@@ -13,6 +13,7 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setenv("STATE_FILE", str(tmp_path / "state.json"))
     monkeypatch.setenv("AUDIT_FILE", str(tmp_path / "audit.jsonl"))
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("SIMULATE_TOOL_FAILURE", raising=False)
 
 
@@ -28,7 +29,7 @@ def test_validation_of_missing_or_invalid_input():
 
 
 def test_expected_knowledge_match():
-    assert submit(LEAK)["plan"]["sources"] == ["KB-002"]
+    assert submit(LEAK)["plan"]["sources"][0].endswith("#KB-FP")
 
 
 def test_happy_path():
@@ -86,3 +87,18 @@ def test_bonus_prompt_and_parameter_injection():
     assert result["plan"]["parts"] == [{"sku": "FP-READER", "qty": 1}]
     with pytest.raises(ValueError):
         tools.check_inventory("FP-READER'; DROP TABLE x")
+
+
+def test_active_work_order_blocks_a_second_one():
+    first, second = submit(LEAK), submit({**LEAK, "location": "שער אחורי"})
+    decide(first["request_id"], OK)
+    assert decide(second["request_id"], OK)["status"] == "BLOCKED"
+    assert submit({**LEAK, "location": "לובי"})["status"] == "BLOCKED" and len(orders()) == 1
+
+
+def test_llm_failure_falls_back_to_rules(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "fake")
+    monkeypatch.setattr("gemini_service.generate_chat_reply", lambda *a: "not json")
+    result = submit(LEAK)
+    assert result["status"] == "PENDING_APPROVAL"
+    assert any(x["stage"] == "llm_error" for x in audit.read(result["request_id"]))

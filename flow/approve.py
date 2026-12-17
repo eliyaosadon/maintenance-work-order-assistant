@@ -49,6 +49,8 @@ def decide(request_id: str, body: dict) -> dict:
             order = tools.run(request_id, "create_work_order", tools.create_work_order, request_id)
         except tools.ToolError as error:
             return _finish({**request, "status": "FAILED", "error": str(error)})
+        except tools.NotApproved as error:
+            return _finish({**request, "status": "BLOCKED", "error": str(error)})
 
         checks = verify(order, before)
         audit.log(request_id, "verify", checks=checks)

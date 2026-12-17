@@ -14,14 +14,9 @@ class TicketInput(Strict):
     location: str = Field(default="", max_length=120)
     title: str = Field(default="", max_length=120)
     category: str = Field(default="", max_length=30)
+    machine_id: str = Field(default="", max_length=20)
+    fault_code: str = Field(default="", max_length=40)
     priority: Literal["low", "medium", "high", "urgent"] = "medium"
-
-
-class Understanding(Strict):
-    intent: Literal["report_fault", "request_equipment", "other"]
-    kb_id: str | None = None
-    fault: str = Field(default="", max_length=300)
-    requirements: str = Field(default="", max_length=300)
 
 
 class PlanChoice(Strict):

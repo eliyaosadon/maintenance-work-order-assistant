@@ -36,8 +36,8 @@ def run(request_id: str, name: str, fn, *args):
     raise ToolError(f"{name} failed after {MAX_ATTEMPTS} attempts")
 
 
-def search_history(kb_id: str) -> list[dict]:
-    return [h for h in state.load()["history"] if h["kb_id"] == kb_id]
+def search_history(fault_code: str) -> list[dict]:
+    return [h for h in state.load()["history"] if h["fault_code"] == fault_code]
 
 
 def check_inventory(sku: str) -> dict:
@@ -58,6 +58,12 @@ def create_work_order(request_id: str) -> dict:
         if approval.get("decision") != "approve" or data["employees"].get(approval.get("approver")) != "manager":
             raise NotApproved("work order requires a manager approval")
 
+        # uniqueness is enforced at write time, not only at intake
+        for order in data["work_orders"].values():
+            if (order["machine_id"], order["fault_code"]) == (request["machine_id"], request["fault_code"]):
+                audit.log(request_id, "blocked", reason="active work order exists", work_order_id=order["work_order_id"])
+                raise NotApproved(f"active work order {order['work_order_id']} already exists")
+
         parts = [Part(**p).model_dump() for p in request["plan"]["parts"]]
         in_stock = all(data["inventory"].get(p["sku"], 0) >= p["qty"] for p in parts)
         if in_stock:
@@ -65,10 +71,13 @@ def create_work_order(request_id: str) -> dict:
                 data["inventory"][p["sku"]] -= p["qty"]
         order = {
             "id": order_id,
+            "work_order_id": order_id,
+            "machine_id": request["machine_id"],
+            "fault_code": request["fault_code"],
             "request_id": request_id,
             "steps": request["plan"]["steps"],
             "parts": parts,
-            "status": "OPEN" if in_stock else "WAITING_FOR_PARTS",
+            "status": "OPEN" if in_stock else "ON_HOLD",
             "approved_by": approval["approver"],
             "created_at": datetime.now(timezone.utc).isoformat(),
         }

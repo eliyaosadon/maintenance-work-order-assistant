@@ -1,5 +1,5 @@
 flowchart TD
-  UI[Form / JSON / CLI] --> I[1 Intake: validation, request id, idempotency]
+  UI[Form / JSON / CLI] --> I[1 Intake: validation, duplicate check, idempotency]
   I --> U[2 Understand - LLM]
   U --> R[3 Retrieve: data/knowledge.json]
   R --> P[4 Plan - LLM]

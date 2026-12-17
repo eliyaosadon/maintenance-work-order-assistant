@@ -1,6 +1,22 @@
 {
-  "happy_path": {"employee_number": "DEMO-001", "description": "קורא טביעות אצבע בכניסה לא מזהה עובדים", "location": "שער ראשי"},
-  "waiting_for_parts": {"employee_number": "DEMO-001", "description": "רצועה קרועה במסוע", "location": "קו ייצור 2"},
-  "missing_information": {"employee_number": "DEMO-001", "description": "משהו לא עובד כאן"},
-  "invalid_input": {"description": "x"}
+  "happy_path": {
+    "employee_number": "DEMO-001",
+    "machine_id": "MCH-201",
+    "description": "קורא טביעות אצבע בכניסה לא מזהה עובדים",
+    "location": "שער ראשי"
+  },
+  "waiting_for_parts": {
+    "employee_number": "DEMO-001",
+    "machine_id": "MCH-305",
+    "description": "רצועה קרועה במסוע",
+    "location": "קו ייצור 2"
+  },
+  "missing_information": {
+    "employee_number": "DEMO-001",
+    "machine_id": "MCH-104",
+    "description": "משהו לא עובד כאן"
+  },
+  "invalid_input": {
+    "description": "x"
+  }
 }

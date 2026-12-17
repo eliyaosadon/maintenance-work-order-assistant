@@ -30,7 +30,7 @@ uvicorn app:app --reload        # http://localhost:8000
 ## ארכיטקטורה
 ```mermaid
 flowchart TD
-  UI[Form / JSON / CLI] --> I[1 Intake: validation, request id, idempotency]
+  UI[Form / JSON / CLI] --> I[1 Intake: validation, duplicate check, idempotency]
   I --> U[2 Understand - LLM]
   U --> R[3 Retrieve: data/knowledge.json]
   R --> P[4 Plan - LLM]
@@ -50,6 +50,17 @@ FastAPI, Pydantic, Gemini, pytest, Supabase (קריאת מלאי לצ'אט, לפ
 עובדים ומלאי הם נתוני דוגמה. אין התחברות, ולכן להרצה מקומית בלבד.
 
 ## Demo (כמה דקות)
-1. באתר: "פתיחת תקלה חדשה", `DEMO-001`, "קורא טביעות אצבע לא מזהה", מיקום. מוצגת תוכנית עם מקור `KB-002`.
+1. באתר: "פתיחת תקלה חדשה", `DEMO-001`, `MCH-201`, "קורא טביעות אצבע לא מזהה", מיקום. מוצגת תוכנית עם מקור `KB-FP`.
 2. ניסיון אישור עם `DEMO-001` נחסם. אישור עם `DEMO-003` פותח פקודת עבודה.
 3. `python demo.py` מציג חסימה ללא אישור וטיפול בכשל.
+
+## רכיב הקליטה (שלבים 1-3), הרצה עצמאית
+```bash
+python machine_a.py data/demo/new-request.json --work-orders data/demo/work-orders.json
+python machine_a_api.py --work-orders data/demo/work-orders.json --demo --port 8001
+```
+הפקודה הראשונה מחזירה `ACTIVE_FAULT_DUPLICATE`, כי כבר קיימת פקודה פתוחה. להצלחה: `--work-orders data/demo/empty-work-orders.json`.
+בלי `--demo` הרכיב העצמאי משתמש ב-`OPENAI_API_KEY`. בתוך האתר משתמשים ב-Gemini (או OpenAI), ובכשל עוברים למילות מפתח.
+קלט: `machine_id` (חובה, `MCH-104`), `description`, ואופציונלית `fault_code`, `request_id`.
+
+[סכמת קלט](contracts/intake.schema.json) · [סכמת המסירה](contracts/machine-a-output.schema.json) · [פלט לדוגמה](data/demo/handoff.json) · [בדיקה מול הדרישות](docs/checklist.md)
